@@ -39,12 +39,12 @@ export default function AuditLogs({ logs }: AuditLogsProps) {
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search logs by action, user or details..."
-                            className="w-full pl-10 pr-4 py-2.5 border border-slate-205 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 text-sm bg-white"
+                            className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 text-sm bg-white"
                         />
                         <Icons.Search size={18} className="absolute left-3.5 top-3 text-slate-400" />
                     </div>
 
-                    <span className="text-xs font-semibold text-slate-505">
+                    <span className="text-xs font-semibold text-slate-500">
                         Showing {filteredLogs.length} activity records
                     </span>
                 </div>
@@ -82,7 +82,7 @@ export default function AuditLogs({ logs }: AuditLogsProps) {
                                             <td className="px-6 py-3.5 font-medium text-slate-500 truncate max-w-[140px]">
                                                 {log.date}
                                             </td>
-                                            <td className="px-6 py-3.5 font-bold text-slate-805">
+                                            <td className="px-6 py-3.5 font-bold text-slate-800">
                                                 {log.user}
                                             </td>
                                             <td className="px-6 py-3.5">
@@ -99,7 +99,7 @@ export default function AuditLogs({ logs }: AuditLogsProps) {
                                                     {log.action}
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-3.5 font-medium text-slate-650 leading-relaxed max-w-sm truncate sm:max-w-md lg:max-w-xl">
+                                            <td className="px-6 py-3.5 font-medium text-slate-600 leading-relaxed max-w-sm truncate sm:max-w-md lg:max-w-xl">
                                                 {log.description}
                                             </td>
                                             <td className="px-6 py-3.5 font-mono text-[10px] text-slate-400">

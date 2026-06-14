@@ -5,14 +5,18 @@ export interface SummaryData {
     medicinesToday: number;
     medicinesWeek: number;
     medicinesMonth: number;
-    currentInventory: number;
-    lowStockCount: number;
-    outOfStockCount: number;
+    totalPatients: number;
+    totalMedicines: number;
 }
 
 export interface TopMedicine {
     name: string;
     quantity: number;
+}
+
+export interface CategoryDistribution {
+    category: string;
+    total_qty: number;
 }
 
 export interface ChartData {
@@ -22,11 +26,7 @@ export interface ChartData {
     topMedicines: TopMedicine[];
     monthlyTrendLabels: string[];
     monthlyTrendValues: number[];
-    inventoryStatus: {
-        available: number;
-        lowStock: number;
-        outOfStock: number;
-    };
+    categoryDistribution: CategoryDistribution[];
 }
 
 export interface InsightsData {

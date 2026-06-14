@@ -130,13 +130,13 @@ export default function Inventory({ medicines, selectedMedicine, history }: Inve
 
             {/* Header controls */}
             <div className="mb-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-                <div className="flex gap-2 bg-slate-100 rounded-lg p-0.5 border border-slate-150">
+                <div className="flex gap-2 bg-slate-100 rounded-lg p-0.5 border border-slate-100">
                     <button
                         onClick={() => setStatusFilter('active')}
                         className={`px-3.5 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                             statusFilter === 'active'
                                 ? 'bg-white text-slate-800 shadow-sm'
-                                : 'text-slate-500 hover:text-slate-855'
+                                : 'text-slate-500 hover:text-slate-800'
                         }`}
                     >
                         Active
@@ -146,7 +146,7 @@ export default function Inventory({ medicines, selectedMedicine, history }: Inve
                         className={`px-3.5 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                             statusFilter === 'archived'
                                 ? 'bg-white text-slate-800 shadow-sm'
-                                : 'text-slate-505 hover:text-slate-855'
+                                : 'text-slate-500 hover:text-slate-800'
                         }`}
                     >
                         Archived
@@ -156,7 +156,7 @@ export default function Inventory({ medicines, selectedMedicine, history }: Inve
                         className={`px-3.5 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                             statusFilter === 'all'
                                 ? 'bg-white text-slate-800 shadow-sm'
-                                : 'text-slate-505 hover:text-slate-855'
+                                : 'text-slate-500 hover:text-slate-800'
                         }`}
                     >
                         All
@@ -188,7 +188,7 @@ export default function Inventory({ medicines, selectedMedicine, history }: Inve
             </div>
 
             {/* Medicines List Table */}
-            <div className="bg-white border border-slate-205 shadow-sm rounded-2xl overflow-hidden">
+            <div className="bg-white border border-slate-200 shadow-sm rounded-2xl overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
@@ -210,22 +210,22 @@ export default function Inventory({ medicines, selectedMedicine, history }: Inve
                                     let badgeText = 'Available';
                                     
                                     if (m.is_out_of_stock) {
-                                        badgeColor = 'bg-red-50 text-red-750';
+                                        badgeColor = 'bg-red-50 text-red-700';
                                         badgeText = 'Out of Stock';
                                     } else if (m.is_low_stock) {
-                                        badgeColor = 'bg-amber-50 text-amber-750';
+                                        badgeColor = 'bg-amber-50 text-amber-700';
                                         badgeText = 'Low Stock';
                                     }
 
                                     return (
                                         <tr key={m.id} className="hover:bg-slate-50/50 transition-colors">
-                                            <td className="px-6 py-4 font-bold text-slate-805">
+                                            <td className="px-6 py-4 font-bold text-slate-800">
                                                 {m.name}
                                             </td>
-                                            <td className="px-6 py-4 text-slate-555 italic">
+                                            <td className="px-6 py-4 text-slate-500 italic">
                                                 {m.generic_name}
                                             </td>
-                                            <td className="px-6 py-4 text-slate-555 font-semibold">
+                                            <td className="px-6 py-4 text-slate-500 font-semibold">
                                                 {m.category}
                                             </td>
                                             <td className="px-6 py-4 text-slate-500 text-xs">
@@ -403,7 +403,7 @@ export default function Inventory({ medicines, selectedMedicine, history }: Inve
                             <button
                                 type="submit"
                                 disabled={addForm.processing}
-                                className="w-full mt-4 py-3 bg-emerald-650 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md cursor-pointer"
+                                className="w-full mt-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md cursor-pointer"
                             >
                                 Register Drug
                             </button>
@@ -492,7 +492,7 @@ export default function Inventory({ medicines, selectedMedicine, history }: Inve
                             <button
                                 type="submit"
                                 disabled={editForm.processing}
-                                className="w-full mt-4 py-3 bg-emerald-650 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md cursor-pointer"
+                                className="w-full mt-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md cursor-pointer"
                             >
                                 Save Changes
                             </button>
@@ -510,7 +510,7 @@ export default function Inventory({ medicines, selectedMedicine, history }: Inve
                                 <h3 className="font-bold text-slate-800 text-base">Adjust Stock Level</h3>
                                 <span className="text-xs text-slate-400 block mt-0.5">{adjustMedicine.name} (Stock: {adjustMedicine.current_stock})</span>
                             </div>
-                            <button onClick={() => setAdjustMedicine(null)} className="text-slate-400 hover:text-slate-655 cursor-pointer">
+                            <button onClick={() => setAdjustMedicine(null)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
                                 <Icons.X size={18} />
                             </button>
                         </div>
@@ -555,7 +555,7 @@ export default function Inventory({ medicines, selectedMedicine, history }: Inve
                             <button
                                 type="submit"
                                 disabled={adjustForm.processing}
-                                className="w-full mt-4 py-3 bg-emerald-650 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md cursor-pointer"
+                                className="w-full mt-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md cursor-pointer"
                             >
                                 Apply Stock Change
                             </button>
@@ -570,7 +570,7 @@ export default function Inventory({ medicines, selectedMedicine, history }: Inve
                     <div className="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[80vh] flex flex-col shadow-2xl animate-in fade-in zoom-in-95 duration-200">
                         <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/80">
                             <div>
-                                <h3 className="font-extrabold text-slate-805 text-base">
+                                <h3 className="font-extrabold text-slate-800 text-base">
                                     Stock Movement Ledger
                                 </h3>
                                 <p className="text-xs text-slate-400">{selectedMedicine.name} (Stock: {selectedMedicine.current_stock})</p>
@@ -584,10 +584,10 @@ export default function Inventory({ medicines, selectedMedicine, history }: Inve
                         </div>
 
                         <div className="flex-1 overflow-y-auto p-6">
-                            <div className="border border-slate-150 rounded-xl overflow-hidden">
+                            <div className="border border-slate-100 rounded-xl overflow-hidden">
                                 <table className="w-full text-left border-collapse">
                                     <thead>
-                                        <tr className="border-b border-slate-150 bg-slate-50/50 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                        <tr className="border-b border-slate-100 bg-slate-50/50 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                                             <th className="px-4 py-3">Timestamp</th>
                                             <th className="px-4 py-3">Type</th>
                                             <th className="px-4 py-3 text-center">Qty</th>
@@ -606,16 +606,16 @@ export default function Inventory({ medicines, selectedMedicine, history }: Inve
                                                             h.type === 'in'
                                                                 ? 'bg-emerald-50 text-emerald-600'
                                                                 : h.type === 'out'
-                                                                ? 'bg-red-50 text-red-655'
-                                                                : 'bg-amber-50 text-amber-655'
+                                                                ? 'bg-red-50 text-red-600'
+                                                                : 'bg-amber-50 text-amber-600'
                                                         }`}>
                                                             {h.type}
                                                         </span>
                                                     </td>
                                                     <td className="px-4 py-2.5 text-center font-bold">{h.quantity}</td>
-                                                    <td className="px-4 py-2.5 text-slate-505 font-semibold uppercase text-[9px]">{h.reference_type}</td>
-                                                    <td className="px-4 py-2.5 text-slate-505">{h.user}</td>
-                                                    <td className="px-4 py-2.5 text-slate-505 italic font-medium">{h.notes || 'None'}</td>
+                                                    <td className="px-4 py-2.5 text-slate-500 font-semibold uppercase text-[9px]">{h.reference_type}</td>
+                                                    <td className="px-4 py-2.5 text-slate-500">{h.user}</td>
+                                                    <td className="px-4 py-2.5 text-slate-500 italic font-medium">{h.notes || 'None'}</td>
                                                 </tr>
                                             ))
                                         ) : (
@@ -633,7 +633,7 @@ export default function Inventory({ medicines, selectedMedicine, history }: Inve
                         <div className="px-6 py-4 border-t border-slate-100 flex justify-end bg-slate-50/80">
                             <button
                                 onClick={handleCloseHistory}
-                                className="px-4 py-2 border border-slate-205 rounded-lg text-xs font-bold text-slate-655 bg-white hover:bg-slate-50 transition-all cursor-pointer"
+                                className="px-4 py-2 border border-slate-200 rounded-lg text-xs font-bold text-slate-600 bg-white hover:bg-slate-50 transition-all cursor-pointer"
                             >
                                 Close Ledger
                             </button>

@@ -39,16 +39,9 @@ class DashboardController extends Controller
             $q->whereBetween('date_dispensed', [$startOfMonth, Carbon::now()]);
         })->sum('quantity');
 
-        $currentInventory = (int) Medicine::active()->sum('current_stock');
-        
-        $lowStockCount = Medicine::active()
-            ->whereColumn('current_stock', '>', DB::raw('0'))
-            ->whereColumn('current_stock', '<=', 'reorder_level')
-            ->count();
-            
-        $outOfStockCount = Medicine::active()
-            ->where('current_stock', '<=', 0)
-            ->count();
+        // Total unique patients and catalog size
+        $totalPatients = Patient::count();
+        $totalMedicines = Medicine::active()->count();
 
         // 2. Charts / Statistics
 
@@ -101,10 +94,22 @@ class DashboardController extends Controller
             $monthlyTrendValues[] = (int) $qty;
         }
 
-        // Inventory Status Distribution
-        $invAvailable = Medicine::active()->whereColumn('current_stock', '>', 'reorder_level')->count();
-        $invLowStock = $lowStockCount;
-        $invOutOfStock = $outOfStockCount;
+        // Therapeutic Class Distribution (Dispensed drugs grouped by category this month)
+        $categoryDistribution = DispensingItem::join('medicines', 'dispensing_items.medicine_id', '=', 'medicines.id')
+            ->whereHas('transaction', function ($q) use ($startOfMonth) {
+                $q->whereBetween('date_dispensed', [$startOfMonth, Carbon::now()]);
+            })
+            ->select('medicines.category', DB::raw('SUM(dispensing_items.quantity) as total_qty'))
+            ->groupBy('medicines.category')
+            ->orderByDesc('total_qty')
+            ->take(3)
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'category' => $item->category,
+                    'total_qty' => (int) $item->total_qty,
+                ];
+            });
 
         // 3. Quick Insights
         // Most Dispensed Drug This Month
@@ -142,9 +147,8 @@ class DashboardController extends Controller
                 'medicinesToday' => $medicinesToday,
                 'medicinesWeek' => $medicinesWeek,
                 'medicinesMonth' => $medicinesMonth,
-                'currentInventory' => $currentInventory,
-                'lowStockCount' => $lowStockCount,
-                'outOfStockCount' => $outOfStockCount,
+                'totalPatients' => $totalPatients,
+                'totalMedicines' => $totalMedicines,
             ],
             'charts' => [
                 'dailyLabels' => $labels14Days,
@@ -153,11 +157,7 @@ class DashboardController extends Controller
                 'topMedicines' => $topMedicines,
                 'monthlyTrendLabels' => $monthlyTrendLabels,
                 'monthlyTrendValues' => $monthlyTrendValues,
-                'inventoryStatus' => [
-                    'available' => $invAvailable,
-                    'lowStock' => $invLowStock,
-                    'outOfStock' => $invOutOfStock,
-                ],
+                'categoryDistribution' => $categoryDistribution,
             ],
             'insights' => [
                 'mostDispensedDrugThisMonth' => $mostDispensedDrugThisMonth,

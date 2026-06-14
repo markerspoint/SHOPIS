@@ -19,7 +19,7 @@ class DispensingController extends Controller
     /**
      * Display the dispensing page with patients and active medicines.
      */
-    public function index()
+    public function index(Request $request)
     {
         $patients = Patient::orderBy('name')->get();
         $medicines = Medicine::active()->orderBy('name')->get();
@@ -33,6 +33,7 @@ class DispensingController extends Controller
             'patients' => $patients,
             'medicines' => $medicines,
             'suggestedTransactionNo' => $transactionNo,
+            'preselectedPatientId' => $request->input('patient_id'),
         ]);
     }
 
@@ -43,14 +44,14 @@ class DispensingController extends Controller
     {
         $request->validate([
             'patient_id' => 'nullable|exists:patients,id',
-            'new_patient_name' => 'required_without:patient_id|string|max:255',
+            'new_patient_name' => 'required_without:patient_id|nullable|string|max:255',
             'new_patient_address' => 'nullable|string',
             'new_patient_phone' => 'nullable|string|max:50',
             'date_dispensed' => 'required|date',
             'remarks' => 'nullable|string|max:255',
             'notes' => 'nullable|string',
             'items' => 'required|array|min:1',
-            'items.*.medicine_id' => 'required|exists:medicines,id',
+            'items.*.medicine_name' => 'required|string|max:255',
             'items.*.quantity' => 'required|integer|min:1',
         ]);
 
@@ -92,15 +93,34 @@ class DispensingController extends Controller
                     'notes' => $request->notes,
                 ]);
 
-                // 4. Process Items & Deduct Stocks
+                // 4. Process Items
                 $dispensedSummary = [];
                 foreach ($request->items as $item) {
-                    $medicine = Medicine::lockForUpdate()->find($item['medicine_id']);
-                    $qty = $item['quantity'];
-
-                    if ($medicine->current_stock < $qty) {
-                        throw new \Exception("Insufficient stock for medicine '{$medicine->name}'. Current stock: {$medicine->current_stock}, requested: {$qty}.");
+                    $medicineName = trim($item['medicine_name']);
+                    
+                    // Look up medicine case-insensitively
+                    $medicine = Medicine::where(DB::raw('LOWER(name)'), '=', strtolower($medicineName))->first();
+                    
+                    if (!$medicine) {
+                        $medicine = Medicine::create([
+                            'name' => $medicineName,
+                            'generic_name' => 'Generic',
+                            'category' => 'General',
+                            'unit' => 'Tablet',
+                            'current_stock' => 99999,
+                            'reorder_level' => 0,
+                            'status' => 'active',
+                        ]);
+                        
+                        AuditLog::create([
+                            'user_id' => Auth::id(),
+                            'action' => 'add_medicine',
+                            'description' => "Automatically registered new drug '{$medicine->name}' during dispensing.",
+                            'ip_address' => $request->ip(),
+                        ]);
                     }
+                    
+                    $qty = $item['quantity'];
 
                     // Create Dispensing Item record
                     DispensingItem::create([
@@ -109,10 +129,7 @@ class DispensingController extends Controller
                         'quantity' => $qty,
                     ]);
 
-                    // Deduct stock
-                    $medicine->decrement('current_stock', $qty);
-
-                    // Create stock movement
+                    // Create stock movement ledger entry
                     StockMovement::create([
                         'medicine_id' => $medicine->id,
                         'type' => 'out',
@@ -139,7 +156,7 @@ class DispensingController extends Controller
                 return $txNo;
             });
 
-            return redirect()->route('dashboard')->with('success', "Dispensing transaction {$transactionNo} completed successfully!");
+            return redirect()->route('dispensed-logs.index')->with('success', "Dispensing transaction {$transactionNo} completed successfully!");
 
         } catch (\Exception $e) {
             return back()->withErrors(['error' => $e->getMessage()]);

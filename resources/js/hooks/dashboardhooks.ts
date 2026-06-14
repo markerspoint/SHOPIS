@@ -12,7 +12,9 @@ export function useMounted() {
 }
 
 export function useDashboardCharts(charts: ChartData) {
-    const totalInv = charts.inventoryStatus.available + charts.inventoryStatus.lowStock + charts.inventoryStatus.outOfStock;
+    const categoryLabels = charts.categoryDistribution.map(c => c.category);
+    const categorySeries = charts.categoryDistribution.map(c => c.total_qty);
+    const totalCategoryQty = categorySeries.reduce((a, b) => a + b, 0);
 
     // 1. Daily Visits Chart Config
     const visitsChartOptions = {
@@ -102,14 +104,14 @@ export function useDashboardCharts(charts: ChartData) {
         data: charts.dailyDispensed
     }];
 
-    // 3. Inventory Status Donut Config
-    const inventoryDonutOptions = {
+    // 3. Category Distribution Donut Config
+    const categoryDonutOptions = {
         chart: {
-            id: 'inventory-donut-chart',
+            id: 'category-donut-chart',
             fontFamily: 'Instrument Sans, sans-serif'
         },
-        labels: ['Available', 'Low Stock', 'Out of Stock'],
-        colors: ['#059669', '#d97706', '#dc2626'],
+        labels: categoryLabels.length > 0 ? categoryLabels : ['No Data'],
+        colors: ['#059669', '#0d9488', '#4f46e5'],
         dataLabels: {
             enabled: false
         },
@@ -124,14 +126,14 @@ export function useDashboardCharts(charts: ChartData) {
                         show: true,
                         total: {
                             show: true,
-                            label: 'Total Drugs',
+                            label: 'Total Dispensed',
                             color: '#94a3b8',
-                            fontSize: '10px',
+                            fontSize: '9px',
                             fontWeight: 600,
-                            formatter: () => totalInv.toString()
+                            formatter: () => totalCategoryQty.toString()
                         },
                         value: {
-                            fontSize: '18px',
+                            fontSize: '16px',
                             fontWeight: 700,
                             color: '#1e293b'
                         }
@@ -141,19 +143,15 @@ export function useDashboardCharts(charts: ChartData) {
         }
     };
 
-    const inventoryDonutSeries = [
-        charts.inventoryStatus.available,
-        charts.inventoryStatus.lowStock,
-        charts.inventoryStatus.outOfStock
-    ];
+    const categoryDonutSeries = categorySeries.length > 0 ? categorySeries : [0];
 
     return {
-        totalInv,
+        totalCategoryQty,
         visitsChartOptions,
         visitsChartSeries,
         dispensedChartOptions,
         dispensedChartSeries,
-        inventoryDonutOptions,
-        inventoryDonutSeries,
+        categoryDonutOptions,
+        categoryDonutSeries,
     };
 }

@@ -100,7 +100,7 @@ export default function Reports({ reportData, title, summary, filters }: Reports
                                 type={reportType === 'monthly' ? 'month' : 'date'}
                                 value={targetDate}
                                 onChange={(e) => setTargetDate(e.target.value)}
-                                className="w-full px-3 py-2 border border-slate-205 rounded-xl text-xs bg-white"
+                                className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white"
                             />
                         </div>
                     )}
@@ -114,7 +114,7 @@ export default function Reports({ reportData, title, summary, filters }: Reports
                                     type="date"
                                     value={startDate}
                                     onChange={(e) => setStartDate(e.target.value)}
-                                    className="w-full px-3 py-2 border border-slate-205 rounded-xl text-xs bg-white"
+                                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white"
                                 />
                             </div>
                             <div className="w-full sm:w-40">
@@ -123,7 +123,7 @@ export default function Reports({ reportData, title, summary, filters }: Reports
                                     type="date"
                                     value={endDate}
                                     onChange={(e) => setEndDate(e.target.value)}
-                                    className="w-full px-3 py-2 border border-slate-205 rounded-xl text-xs bg-white"
+                                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs bg-white"
                                 />
                             </div>
                         </>
@@ -141,7 +141,7 @@ export default function Reports({ reportData, title, summary, filters }: Reports
                         <button
                             type="button"
                             onClick={triggerCSVExport}
-                            className="px-4 py-2.5 border border-slate-200 text-slate-650 rounded-xl text-xs font-bold hover:bg-slate-50 transition-all flex items-center gap-1.5 cursor-pointer"
+                            className="px-4 py-2.5 border border-slate-200 text-slate-600 rounded-xl text-xs font-bold hover:bg-slate-50 transition-all flex items-center gap-1.5 cursor-pointer"
                         >
                             <Icons.Download size={14} />
                             <span>Export CSV</span>
@@ -150,7 +150,7 @@ export default function Reports({ reportData, title, summary, filters }: Reports
                         <button
                             type="button"
                             onClick={triggerBrowserPrint}
-                            className="px-4 py-2.5 border border-slate-200 text-slate-650 rounded-xl text-xs font-bold hover:bg-slate-50 transition-all flex items-center gap-1.5 cursor-pointer"
+                            className="px-4 py-2.5 border border-slate-200 text-slate-600 rounded-xl text-xs font-bold hover:bg-slate-50 transition-all flex items-center gap-1.5 cursor-pointer"
                         >
                             <Icons.Print size={14} />
                             <span>Print Report</span>
@@ -197,10 +197,10 @@ export default function Reports({ reportData, title, summary, filters }: Reports
                 </div>
 
                 {/* Report Data Table */}
-                <div className="border border-slate-150 rounded-xl overflow-hidden">
+                <div className="border border-slate-100 rounded-xl overflow-hidden">
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="border-b border-slate-150 bg-slate-50/50 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                            <tr className="border-b border-slate-100 bg-slate-50/50 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                                 <th className="px-6 py-4">Medicine Name</th>
                                 <th className="px-6 py-4">Generic Name</th>
                                 <th className="px-6 py-4">Category</th>
@@ -216,10 +216,10 @@ export default function Reports({ reportData, title, summary, filters }: Reports
                                         <td className="px-6 py-4 font-bold text-slate-800">
                                             {row.medicine_name}
                                         </td>
-                                        <td className="px-6 py-4 text-slate-505 italic">
+                                        <td className="px-6 py-4 text-slate-500 italic">
                                             {row.generic_name}
                                         </td>
-                                        <td className="px-6 py-4 text-slate-505 font-semibold">
+                                        <td className="px-6 py-4 text-slate-500 font-semibold">
                                             {row.category}
                                         </td>
                                         <td className="px-6 py-4 text-slate-400 text-xs">
@@ -245,7 +245,7 @@ export default function Reports({ reportData, title, summary, filters }: Reports
                 </div>
 
                 {/* Print Signatures Block */}
-                <div className="hidden print:block border-t border-slate-205 mt-16 pt-8 text-xs text-slate-600">
+                <div className="hidden print:block border-t border-slate-200 mt-16 pt-8 text-xs text-slate-600">
                     <div className="flex justify-between">
                         <div>
                             <span className="block opacity-75">Prepared By:</span>

@@ -5,7 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DispensingController;
 use App\Http\Controllers\PatientController;
-use App\Http\Controllers\MedicineController;
+use App\Http\Controllers\DispensedLogsController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\AuditLogController;
 
@@ -26,12 +26,11 @@ Route::middleware('auth')->group(function () {
     // Patient Records Module
     Route::get('/patients', [PatientController::class, 'index'])->name('patients.index');
     
-    // Medicine Inventory Module
-    Route::get('/inventory', [MedicineController::class, 'index'])->name('inventory.index');
-    Route::post('/inventory', [MedicineController::class, 'store'])->name('inventory.store');
-    Route::put('/inventory/{medicine}', [MedicineController::class, 'update'])->name('inventory.update');
-    Route::delete('/inventory/{medicine}', [MedicineController::class, 'destroy'])->name('inventory.destroy');
-    Route::post('/inventory/{medicine}/adjust', [MedicineController::class, 'adjust'])->name('inventory.adjust');
+    // Dispensed Logs Module
+    Route::get('/dispensed-logs', [DispensedLogsController::class, 'index'])->name('dispensed-logs.index');
+    Route::post('/dispensed-logs/medicine', [DispensedLogsController::class, 'storeMedicine'])->name('dispensed-logs.store-medicine');
+    Route::put('/dispensed-logs/medicine/{medicine}', [DispensedLogsController::class, 'updateMedicine'])->name('dispensed-logs.update-medicine');
+    Route::delete('/dispensed-logs/medicine/{medicine}', [DispensedLogsController::class, 'destroyMedicine'])->name('dispensed-logs.destroy-medicine');
     
     // Reports Module
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');

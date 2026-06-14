@@ -36,8 +36,8 @@ export default function Login() {
 
             <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10">
                 <div className="flex justify-center">
-                    <div className="h-12 w-12 rounded-2xl bg-emerald-600 flex items-center justify-center text-white shadow-md">
-                        <Icons.Dispense size={28} className="stroke-[2.5]" />
+                    <div className="h-16 w-16 flex items-center justify-center">
+                        <img src="/img/logo.png" className="h-16 w-16 object-contain" alt="SHOPIS Logo" />
                     </div>
                 </div>
                 <h2 className="mt-6 text-center text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -49,9 +49,9 @@ export default function Login() {
             </div>
 
             <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-                <div className="bg-white py-8 px-4 border border-slate-205 shadow-xl sm:rounded-2xl sm:px-10">
+                <div className="bg-white py-8 px-4 border border-slate-200 shadow-xl sm:rounded-2xl sm:px-10">
                     {errors.email && (
-                        <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl flex items-center gap-2 text-xs font-semibold text-red-750">
+                        <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl flex items-center gap-2 text-xs font-semibold text-red-700">
                             <Icons.AlertTriangle size={16} />
                             <span>{errors.email}</span>
                         </div>
@@ -71,7 +71,7 @@ export default function Login() {
                                     required
                                     value={data.email}
                                     onChange={(e) => setData('email', e.target.value)}
-                                    className="appearance-none block w-full px-4 py-3 border border-slate-205 rounded-xl shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 bg-white text-slate-805 text-sm transition-all"
+                                    className="appearance-none block w-full px-4 py-3 border border-slate-200 rounded-xl shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 bg-white text-slate-800 text-sm transition-all"
                                     placeholder="Enter your email"
                                 />
                             </div>
@@ -90,7 +90,7 @@ export default function Login() {
                                     required
                                     value={data.password}
                                     onChange={(e) => setData('password', e.target.value)}
-                                    className="appearance-none block w-full px-4 py-3 border border-slate-205 rounded-xl shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 bg-white text-slate-805 text-sm transition-all"
+                                    className="appearance-none block w-full px-4 py-3 border border-slate-200 rounded-xl shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 bg-white text-slate-800 text-sm transition-all"
                                     placeholder="Enter your password"
                                 />
                             </div>
@@ -116,7 +116,7 @@ export default function Login() {
                             <button
                                 type="button"
                                 onClick={() => handleQuickLogin('pharmacist')}
-                                className="flex flex-col items-center justify-center p-3 border border-slate-150 rounded-xl bg-slate-50 hover:bg-emerald-55/40 hover:border-emerald-200 hover:text-emerald-700 transition-all text-slate-650 cursor-pointer"
+                                className="flex flex-col items-center justify-center p-3 border border-slate-100 rounded-xl bg-slate-50 hover:bg-emerald-50/40 hover:border-emerald-200 hover:text-emerald-700 transition-all text-slate-600 cursor-pointer"
                             >
                                 <Icons.Patients size={18} className="mb-1" />
                                 <span className="text-[11px] font-bold">Pharmacist</span>
@@ -125,7 +125,7 @@ export default function Login() {
                             <button
                                 type="button"
                                 onClick={() => handleQuickLogin('admin')}
-                                className="flex flex-col items-center justify-center p-3 border border-slate-150 rounded-xl bg-slate-50 hover:bg-indigo-55/40 hover:border-indigo-200 hover:text-indigo-700 transition-all text-slate-655 cursor-pointer"
+                                className="flex flex-col items-center justify-center p-3 border border-slate-100 rounded-xl bg-slate-50 hover:bg-indigo-50/40 hover:border-indigo-200 hover:text-indigo-700 transition-all text-slate-600 cursor-pointer"
                             >
                                 <Icons.AuditLogs size={18} className="mb-1" />
                                 <span className="text-[11px] font-bold">Administrator</span>

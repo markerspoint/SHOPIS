@@ -13,8 +13,8 @@ export default function Dashboard({ summary, charts, insights }: DashboardProps)
         visitsChartSeries,
         dispensedChartOptions,
         dispensedChartSeries,
-        inventoryDonutOptions,
-        inventoryDonutSeries,
+        categoryDonutOptions,
+        categoryDonutSeries,
     } = useDashboardCharts(charts);
 
     return (
@@ -31,7 +31,7 @@ export default function Dashboard({ summary, charts, insights }: DashboardProps)
                         </div>
                         <div>
                             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Patients Served</span>
-                            <h3 className="text-2xl font-extrabold text-slate-805 mt-0.5">{summary.patientsToday}</h3>
+                            <h3 className="text-2xl font-extrabold text-slate-800 mt-0.5">{summary.patientsToday}</h3>
                         </div>
                     </div>
                     <div className="grid grid-cols-2 gap-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
@@ -54,7 +54,7 @@ export default function Dashboard({ summary, charts, insights }: DashboardProps)
                         </div>
                         <div>
                             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Meds Dispensed</span>
-                            <h3 className="text-2xl font-extrabold text-slate-855 mt-0.5">{summary.medicinesToday}</h3>
+                            <h3 className="text-2xl font-extrabold text-slate-800 mt-0.5">{summary.medicinesToday}</h3>
                         </div>
                     </div>
                     <div className="grid grid-cols-2 gap-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
@@ -69,31 +69,21 @@ export default function Dashboard({ summary, charts, insights }: DashboardProps)
                     </div>
                 </div>
 
-                {/* Inventory Group */}
+                {/* Patients & Catalog Summary */}
                 <div className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm relative overflow-hidden group hover:shadow-md transition-all md:col-span-2 lg:col-span-1">
                     <div className="flex items-center gap-4 mb-4">
-                        <div className="p-3 bg-amber-50 rounded-xl text-amber-600">
-                            <Icons.Inventory size={22} />
+                        <div className="p-3 bg-indigo-50 rounded-xl text-indigo-600">
+                            <Icons.User size={22} />
                         </div>
                         <div>
-                            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Active Inventory</span>
-                            <h3 className="text-2xl font-extrabold text-slate-805 mt-0.5">{summary.currentInventory} units</h3>
+                            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Outpatient Database</span>
+                            <h3 className="text-2xl font-extrabold text-slate-800 mt-0.5">{summary.totalPatients} registered</h3>
                         </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+                    <div className="grid grid-cols-1 gap-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
                         <div className="flex items-center gap-2">
-                            <span className="h-2.5 w-2.5 rounded-full bg-amber-500 shrink-0" />
-                            <div>
-                                <span className="block opacity-75">Low Stock</span>
-                                <span className="text-sm font-bold text-amber-600 block">{summary.lowStockCount} drugs</span>
-                            </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <span className="h-2.5 w-2.5 rounded-full bg-red-500 shrink-0" />
-                            <div>
-                                <span className="block opacity-75">Out of Stock</span>
-                                <span className="text-sm font-bold text-red-650 block">{summary.outOfStockCount} drugs</span>
-                            </div>
+                            <Icons.History size={14} className="text-emerald-605 shrink-0" />
+                            <span>Available drug catalog: <strong className="text-slate-700">{summary.totalMedicines} active drugs</strong></span>
                         </div>
                     </div>
                 </div>
@@ -107,7 +97,7 @@ export default function Dashboard({ summary, charts, insights }: DashboardProps)
                         <h4 className="font-bold text-sm text-slate-700 uppercase tracking-wider">
                             Daily Patient Visits (Last 14 Days)
                         </h4>
-                        <span className="px-2.5 py-1 bg-emerald-50 rounded-lg text-xs font-semibold text-emerald-605">
+                        <span className="px-2.5 py-1 bg-emerald-50 rounded-lg text-xs font-semibold text-emerald-600">
                             Active Trend
                         </span>
                     </div>
@@ -133,7 +123,7 @@ export default function Dashboard({ summary, charts, insights }: DashboardProps)
                         <h4 className="font-bold text-sm text-slate-700 uppercase tracking-wider">
                             Daily Dispensed Medicines (Last 14 Days)
                         </h4>
-                        <span className="px-2.5 py-1 bg-teal-50 rounded-lg text-xs font-semibold text-teal-650">
+                        <span className="px-2.5 py-1 bg-teal-50 rounded-lg text-xs font-semibold text-teal-600">
                             Meds Volume
                         </span>
                     </div>
@@ -156,19 +146,19 @@ export default function Dashboard({ summary, charts, insights }: DashboardProps)
 
             {/* Split Row for Detailed Analytics and Insights */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                {/* Inventory Status Breakdown */}
+                {/* Category Distribution Donut Chart */}
                 <div className="lg:col-span-1 flex flex-col gap-6">
                     <div className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex-1 flex flex-col justify-between">
                         <h4 className="font-bold text-sm text-slate-700 uppercase tracking-wider mb-4">
-                            Inventory Status Distribution
+                            Dispensed Drug Classes
                         </h4>
                         
                         <div className="flex justify-center items-center my-4">
                             <div className="w-36 h-36">
                                 {mounted ? (
                                     <Chart
-                                        options={inventoryDonutOptions}
-                                        series={inventoryDonutSeries}
+                                        options={categoryDonutOptions}
+                                        series={categoryDonutSeries}
                                         type="donut"
                                         height="100%"
                                         width="100%"
@@ -180,27 +170,22 @@ export default function Dashboard({ summary, charts, insights }: DashboardProps)
                         </div>
 
                         <div className="space-y-2.5 text-xs font-semibold">
-                            <div className="flex justify-between items-center">
-                                <div className="flex items-center gap-2">
-                                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" />
-                                    <span className="text-slate-655">Available</span>
-                                </div>
-                                <span className="text-slate-800">{charts.inventoryStatus.available}</span>
-                            </div>
-                            <div className="flex justify-between items-center">
-                                <div className="flex items-center gap-2">
-                                    <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
-                                    <span className="text-slate-655">Low Stock</span>
-                                </div>
-                                <span className="text-slate-800">{charts.inventoryStatus.lowStock}</span>
-                            </div>
-                            <div className="flex justify-between items-center">
-                                <div className="flex items-center gap-2">
-                                    <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
-                                    <span className="text-slate-655">Out of Stock</span>
-                                </div>
-                                <span className="text-slate-800">{charts.inventoryStatus.outOfStock}</span>
-                            </div>
+                            {charts.categoryDistribution.map((c, i) => {
+                                const colors = ['bg-emerald-600', 'bg-teal-650', 'bg-indigo-655'];
+                                const colorClass = colors[i] || 'bg-slate-400';
+                                return (
+                                    <div key={i} className="flex justify-between items-center">
+                                        <div className="flex items-center gap-2">
+                                            <span className={`h-2.5 w-2.5 rounded-full ${colorClass}`} />
+                                            <span className="text-slate-600 truncate max-w-[125px]">{c.category}</span>
+                                        </div>
+                                        <span className="text-slate-800 font-bold">{c.total_qty} units</span>
+                                    </div>
+                                );
+                            })}
+                            {charts.categoryDistribution.length === 0 && (
+                                <div className="text-xs text-slate-400 italic text-center py-4">No drug categories recorded.</div>
+                            )}
                         </div>
                     </div>
                 </div>
@@ -221,11 +206,11 @@ export default function Dashboard({ summary, charts, insights }: DashboardProps)
                                         <div key={idx} className="space-y-1">
                                             <div className="flex justify-between items-center text-xs font-semibold">
                                                 <span className="text-slate-705 truncate max-w-[160px]">{m.name}</span>
-                                                <span className="text-slate-505 font-bold">{m.quantity} units</span>
+                                                <span className="text-slate-500 font-bold">{m.quantity} units</span>
                                             </div>
                                             <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
                                                 <div
-                                                    className="h-full bg-emerald-605 rounded-full"
+                                                    className="h-full bg-emerald-600 rounded-full"
                                                     style={{ width: `${percent}%` }}
                                                 />
                                             </div>
@@ -271,7 +256,7 @@ export default function Dashboard({ summary, charts, insights }: DashboardProps)
                             </div>
 
                             <div className="flex items-start gap-3.5">
-                                <div className="p-2.5 bg-teal-50 text-teal-650 rounded-xl mt-0.5">
+                                <div className="p-2.5 bg-teal-50 text-teal-600 rounded-xl mt-0.5">
                                     <Icons.Patients size={18} />
                                 </div>
                                 <div>
@@ -305,9 +290,7 @@ export default function Dashboard({ summary, charts, insights }: DashboardProps)
                             Key Suggestion
                         </span>
                         <p className="text-xs text-slate-500 mt-0.5 font-medium leading-relaxed">
-                            {summary.lowStockCount > 0 
-                                ? `You have ${summary.lowStockCount} medicines with low stock. Reorder stock soon to avoid outages.` 
-                                : 'All stocks are currently above minimum reorder points. Good status.'}
+                            Track monthly patient visits and dispensing logs to optimize clinic workflows and ensure drug supplies.
                         </p>
                     </div>
                 </div>
